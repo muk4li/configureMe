@@ -1,5 +1,7 @@
 # Ausführbares lokales Backlog
 
+Nur die betroffenen Aufgabenabschnitte lesen. Abgeschlossene Details und historische Prüfnachweise bleiben über feste Git-Links erhalten; offene Kriterien, Sicherheits-/Vertriebsfreigaben und Abhängigkeiten bleiben hier.
+
 Stand: 2026-11-15. Stabile IDs, keine Umnummerierung. Status: **Backlog**, **Ready**, **In Progress**, **Blocked**, **Done**. Ready heißt ausführbar im beschriebenen Umfang, nicht freigegeben für echte Installationen/Secrets/Deployment. Blockierte Teilaufgaben nicht durch ungeprüfte Annahmen entsperren. Abhängigkeiten auf fremde Repos sind nur Vorschläge; dort wurden keine Backlogs verändert. Definition of Done: [AGENTS.md](AGENTS.md).
 
 Priorität: P0 blockiert die betroffene Sicherheits-/Distributionsfreigabe; P1 wesentliche Stabilität/Nachweise; P2 kontrollierter Ausbau; P3 Zukunft. Kein P0 behauptet einen laufenden Angriff. Herkunft aller AF-Befunde: [Initialaudit](docs/audits/initial-audit.md). CM-011/012/013/014/023/024/025 bleiben hinter ihren Freigaben. PD-001..004 autorisieren A/B für öffentliche Planung; keine produktive Distribution.
@@ -211,89 +213,49 @@ A/B-Fortschritt: Linux-/Windows-Webgates und tatsächlicher Windows-Parser jetzt
 
 **Engineering-Baseline und Initialaudit reviewfähig erstellen** — P1; Status: **Done**; Komponente: Dokumentation/Audit; Phase: [CM-0](ROADMAP.md#cm-0).
 
-- Beschreibung: Den aktuellen Auditauftrag ohne Produktcodeänderung abschließen; Quellen, Testgrenzen und private Informationsgrenzen sichern.
-- Technische Evidenz: Initialaudit für Default-Branch 23fdea3; Centrality zuerst gelesen, Datenvertrag erneut geprüft.
-- Dateien/Module: AGENTS.md; REPO.md; ROADMAP.md; TASKS.md; docs/audits/initial-audit.md; Proposed-Vertrag
-- Abhängigkeiten/Freigaben: Keine Außenaktion für lokale Dokumentation; PR-API-Blocker transparent statt automatischem Merge.
-- Akzeptanzkriterien: Alle Pflichtdokumente konsistent; Quellen mit SHA/Datum; ausführbares Backlog, Alternativenvergleich und Tests belegt; nur Markdown-Diff, keine fremden Änderungen; Review-Commit/Branch vorhanden.
-- Verifikation: Link-/Anker-/ID-/Status-/Quellenprüfung, git diff --check, Diff auf Privates/Scope prüfen; tatsächliche Auditchecks aus initial-audit.md.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-015). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-016
 
 **Engine-Cache-Publikation nebenläufigkeitssicher machen** — P1; Status: **Done** (PR #8 gemergt, in main 5f878a7 geprüft); Komponente: Embedded Engine/GUI-Tests; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: konkurrierendes File.Move ohne Überschreiben sicher behandeln, jeden vorhandenen Gewinner erneut prüfen und GUI-/EXE-Self-Tests vom Benutzer-Cache isolieren.
-- Technische Evidenz: [AF-012](docs/audits/initial-audit.md#af-012); Windows-Lauf 43435533839 und deterministischer Zweithreadtest gegen ursprünglichen Code scheitern mit bereits vorhandenem Ziel.
-- Dateien/Module: EngineBundle.cs; SetupForm.cs; Program.cs; EngineBundleTests.cs; SetupFormLayoutTests.cs; TestApplicationData.cs; portable Testprojektverknüpfung; Windows-CI.
-- Abhängigkeiten/Freigaben: keine echten Installationen oder Adminrechte; PR #8 nach Eigentümerreview gemergt. Vollständiger Windows-Lauf 43444044357 auf dem Fix-Branch bestanden.
-- Akzeptanzkriterien: gültiger konkurrierender Gewinner akzeptiert; beschädigtes/zu kurzes Ziel oder Verzeichnis verweigert und erhalten; keine fremden Dateien überschrieben/gelöscht; Hash/Größe/Pfad/Reparse-Prüfungen erhalten; Testcache bereinigt; drei vollständige Windows-GUI-Testläufe und gesamter Windows-Workflow erfolgreich; separater PR.
-- Verifikation: [Folgeprüfung](docs/audits/engine-cache-race.md) mit Red/Green-Nachweis, drei portablen Läufen, Windows-Crossbuild/Single-File-Publish und erfolgreichem dreifachen Windows-Testlauf plus vollständigem CI-Workflow 43444044357 für 8e02da3. PR #8 gemergt (e4a9ebc); geprüft am 2026-11-14. CM-006 bleibt separat offen: kein umfassender adversarialer Handoff-/ACL-Nachweis.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-016). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-017
 
 **Public-first-Produktvertrag und Architektur dokumentieren** — P1; Status: **Done**; Komponente: Architektur/Dokumentation; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: PD-001..004, Ist/Soll, Datenowner, Migrations- und Sicherheitsgates festhalten.
-- Technische Evidenz: Aktueller Nutzerauftrag; docs/decisions/public-first-mvp.md; Centrality/myConfigs-SHAs erneut geprüft.
-- Dateien/Module: AGENTS.md; REPO.md; ROADMAP.md; TASKS.md; Entscheidungs-/Snapshotdokumente
-- Abhängigkeiten/Freigaben: Keine globale ADR-Änderung oder Cross-Repo-Schreibfreigabe.
-- Akzeptanzkriterien: Quellen und Proposed/Accepted klar; A/B autorisiert, C/D blockiert; Historie/Frameworkblock erhalten.
-- Verifikation: Dokumentationslinks, IDs, Status, Quellen-/Privatheitsreview und git diff --check.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-017). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-018
 
 **Öffentlicher Windows-Konfigurator und Katalog** — P1; Status: **Done**; Komponente: Web/UI; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Öffentlicher Einstieg ohne Login, zwei x64-Ziele, Profile/Kategorien/Modi und finale Übersicht.
-- Technische Evidenz: PD-001/004; eigene öffentliche Komponente, private Routengruppe unverändert.
-- Dateien/Module: src/app/page.tsx; src/components/public-configurator.tsx; globals.css; public-planning.ts
-- Abhängigkeiten/Freigaben: CM-017; nur ausdrücklich lokale Fixtures bis CM-023.
-- Akzeptanzkriterien: Anonyme Bedienung auf mobilen/Desktop-Viewports; unsupported/manual/detection sichtbar; keine private Profilfreigabe.
-- Verifikation: Browser- und HTTP-Tests ohne OAuth bei 375/768/1440px; geschützte Routen bleiben geschützt.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-018). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-019
 
 **Deterministische Mehrprofil-/Abhängigkeitsauflösung** — P1; Status: **Done**; Komponente: Reiner Planer; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Null bis mehrere Profile, Herkunft, Deduplizierung, transitive Abhängigkeiten, Konflikte und Grenzen.
-- Technische Evidenz: PD-003; src/lib/public-planning.ts und öffentliche Unitfälle.
-- Dateien/Module: public-planning.ts; fixtures/public/profiles.v1.json; tests/public-planning.test.ts
-- Abhängigkeiten/Freigaben: CM-017; kein Import fremder Profile vor CM-023.
-- Akzeptanzkriterien: Profilreihenfolge ändert Ergebnis nicht; unbekannte IDs/Zyklen blockieren; erforderliche Entfernung sichtbar; kein stilles Teil-Ergebnis als gültiger Plan.
-- Verifikation: Positive/negative deterministische Tests, injizierte trusted-Testkatalogzyklen, Zielwechsel, Herkunft und gleiche/gegenläufige Optionen.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-019). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-020
 
 **Sitzungsspeicherung und explizite Overrides** — P1; Status: **Done**; Komponente: Browserzustand; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: sessionStorage mit striktem Snapshot-/Selektionsschema; additions/removals und begrenzte Optionshinweise.
-- Technische Evidenz: PD-003; public-session.ts, use-public-selection.ts.
-- Dateien/Module: public-session.ts; use-public-selection.ts; öffentliche Komponente; Browserfälle
-- Abhängigkeiten/Freigaben: CM-019; keine Secrets, Benutzerpersistenz oder Auth-Bypass.
-- Akzeptanzkriterien: Reload behält zulässige Auswahl; unabhängiger Tab startet neu; defekte/alte Daten fail-closed; Storageverweigerung RAM-Fallback; explizite Optionsauflösung.
-- Verifikation: Unit-/Browserfälle zu Reload, Tab, manipuliertem/zu großem Storage, Ausfall und Plattformwechsel.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-020). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-021
 
 **Begrenzte anonyme serverseitige Planvalidierung** — P1; Status: **Done**; Komponente: Öffentliche API/Sicherheit; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Nur eingeschränkte deklarative Auswahl neu berechnen; keine Installer- oder ZIP-Aktivität.
-- Technische Evidenz: Neue öffentliche Angriffsfläche; POST /api/public/plan, public-request.ts, eigener Ratebucket.
-- Dateien/Module: öffentliche Route; public-request.ts; public-rate-limit.ts; tests/public-api.test.ts
-- Abhängigkeiten/Freigaben: CM-019; Proxy-/Mehrprozessgrenzen bleiben Deploymentvoraussetzung.
-- Akzeptanzkriterien: 8-KiB-/5s-/Parallelitäts-/Ratelimits, striktes Schema, Origin/JSON, keine Cookies/privaten Daten; Fehler geschlossen, no-store.
-- Verifikation: HTTP-/Unitfälle für gültig/ungültig, cross-site, Payload/Timeout, vier parallele Bodies, Rateablauf, unbekannte Felder und private 401/Redirectgrenzen.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-021). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-022
 
 **Isolierte Preview und Web-/Browser-CI** — P1; Status: **Done**; Komponente: Entwicklung/QA; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Loopback-Preview ohne OAuth/Engine, Schreibzugriffe dokumentieren; reproduzierbare echte Browsertests und Webgates.
-- Technische Evidenz: scripts/Start-WebPreview.mjs; docs/public-preview.md; neuer Webworkflow.
-- Dateien/Module: Previewskript; Playwright-Konfiguration/-Tests; package.json/lock; .github/workflows/web.yml
-- Abhängigkeiten/Freigaben: Vorhandenes Node22+/Git; Entwicklungspakete separat von Systeminstallation; CM-018..021.
-- Akzeptanzkriterien: Keine .env-/Auth-Credentials in Preview; keine Hersteller-/Enginezugriffe; Browser/HTTP/Reload/Layouts geprüft; Linux-/Windows-Web-CI tatsächlich grün.
-- Verifikation: npm ci, typegen/typecheck/lint/test/build; Playwright ohne externe Seitenzugriffe; tatsächlichen CI-Status dokumentieren. Neuer genau gepinnter Playwright-Test-Devdependency begründet.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-022). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-023
 
@@ -332,188 +294,91 @@ A/B-Fortschritt: Linux-/Windows-Webgates und tatsächlicher Windows-Parser jetzt
 
 **UX-Runde 1: Auswahl, Targetfilter und Layout konsistent machen** — P1; Status: **Done**; Komponente: öffentlicher Konfigurator/QA; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: erforderliche Pakete ohne versteckte Ausschlüsse behandeln; inkompatible Auswahl sichtbar bewahren; breiteres responsives Grid, höher beginnende Planübersicht, verständliche vorhandene Hinweise und lokale lizenzierte Icons.
-- Technische Evidenz: [UX-Bericht](docs/ux/feedback-round-1.md); alter Handler speicherte Git-Abwahl trotz requiredBy; Basis main 3442f9f mit PR #8/#9/#10, keine offenen PRs beim Start.
-- Dateien/Module: public-selection.ts; öffentliche React-Komponenten; globals.css; vorhandene Unit/API-/Playwrighttests; lokale Iconassets/Lizenzen; Vorschau-/UX-Dokumentation.
-- Abhängigkeiten/Freigaben: keine C/D-/Deployment-/Installerfreigabe; Engine/Auth/Trust/DataProvider unverändert. PR-API aktuell Forbidden, eigener Review-Branch erforderlich.
-- Akzeptanzkriterien: sichtbarer Zustand, gültiger Plan und Payload konsistent; gemeinsame Abhängigkeiten korrekt; Zielwechsel ohne stillen Verlust; normale Kategorien nur mit verfügbaren Einträgen; bestehende Hinweise ohne neue Wirkung verständlich; 375/768/1280/1440/1920 ohne Overflow/Überlappung, Desktop zweispaltig mit erreichbarer Übersicht; Icons lokal mit belegter Lizenz oder neutralem Fallback.
-- Verifikation: Typegen/Typecheck/Lint/Produktionsbuild bestanden; 51 Unit/API-Tests plus 1 expliziter Linux-Skip, 21 Browserfälle; Web-CI 43522606123 für bb651df erfolgreich. Screenshots, Asset-/Lizenz-/Hashprüfung und Scopeprüfung dokumentiert. PR-Erstellung durch API-Forbidden blockiert, Review-Branch gepusht; kein Merge. Done betrifft die implementierten UX-Kriterien, keine Release-/Deploymentfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-026). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-027
 
 **ZIP-Determinismus und CI-Baseline** — P0; Status: **Done**; Komponente: ZIP/CI; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Vier implizite JSZip-Verzeichnisse enthielten aktuelle DOS-Zeiten; createFolders=false, feste Metadaten und vollständiger Bytevergleich bleiben.
-- Technische Evidenz: 96533c2, reproduzierte acht Zeitfeld-Differenzen und Rot/Grün-Regressionsnachweis.
-- Dateien/Module: server-bundle.ts; server-bundle.test.ts; Webworkflow; TASKS.md
-- Abhängigkeiten/Freigaben: Keine Installationsfreigabe; vollständige CI-Nachweise nötig.
-- Akzeptanzkriterien: Identische Archivbytes über DOS-Ticks und Zeitzonen; Manifest/Hash/Größe erhalten; alter UX-Trigger entfernt, CM-016 eindeutig.
-- Verifikation: Zwei ZIP-Tests, UTC/Los Angeles/Kiritimati; Linux-/Windows-Webgates; Ergebnis im Audit.
-
-Abschlussnachweis: [Audit](docs/audits/setup-plan-v1.md), Code 79bf3e1; Web-CI 43561655099 und vollständige Windows-CI 43561655089 erfolgreich. Implementiert/Getestet im autorisierten lokalen Umfang, keine Release-/Distributionsfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-027). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-028
 
 **Gemeinsamen lokalen Setup-Plan-Vertrag v1 implementieren** — P1; Status: **Done**; Komponente: TS/.NET/Schema; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Eindeutige Identität, Version, Katalogbindung, Ziele, deklarative Roots/effektive Pakete, Erinnerungen und keine Ausführungsrechte.
-- Technische Evidenz: Expliziter Masterauftrag 2026-11-14; bestehendes Legacy-/Previewformat bewusst getrennt.
-- Dateien/Module: schemas/setup-plan-v1.schema.json; contracts/; setup-plan.ts; SetupPlanContract.cs
-- Abhängigkeiten/Freigaben: Lokal autorisiert; keine Änderung externer Datenverträge/Repositorygrenzen.
-- Akzeptanzkriterien: Gemeinsame strukturelle Quelle; unbekannte Versionen/Felder/Aktionen und manipulierte Closure fail-closed; deterministisch.
-- Verifikation: Gemeinsame TS/C#-Fixtures, Profile-/Inputreihenfolge, Kataloghash und Negativfälle.
-
-Abschlussnachweis: [Audit](docs/audits/setup-plan-v1.md), Code 79bf3e1; Web-CI 43561655099 und vollständige Windows-CI 43561655089 erfolgreich. Implementiert/Getestet im autorisierten lokalen Umfang, keine Release-/Distributionsfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-028). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-029
 
 **Servervalidierten Setup-JSON-Export anbinden** — P1; Status: **Done**; Komponente: Web/API/UI; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Bestehende öffentliche Vollvalidierung vor getrenntem JSON-Download; Browser bleibt untrusted.
-- Technische Evidenz: Masterauftrag Phase C, bestehende PublicSelection/Resolver und Requestlimits wiederverwendet.
-- Dateien/Module: öffentliche Planroute; public-configurator.tsx; API-/Browsertests
-- Abhängigkeiten/Freigaben: CM-028; keine anonyme ausführbare ZIP-/EXE-Distribution.
-- Akzeptanzkriterien: Ohne Login exportierbar; keine stillen Verluste, Secrets oder freien Aktionen; Preview/Plan/Releasestatus klar.
-- Verifikation: API-Grenzen, konfliktbehaftete/manipulierte Auswahl, gespeicherter Download und Schutz privater Routen.
-
-Abschlussnachweis: [Audit](docs/audits/setup-plan-v1.md), Code 79bf3e1; Web-CI 43561655099 und vollständige Windows-CI 43561655089 erfolgreich. Implementiert/Getestet im autorisierten lokalen Umfang, keine Release-/Distributionsfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-029). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-030
 
 **Nativen Snapshotimport und sicheren Dry-Run ergänzen** — P1; Status: **Done**; Komponente: WinForms/Dateisicherheit/Worker; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Begrenzten lokalen Snapshot validieren, Pakete/Abhängigkeiten anzeigen und ausschließlich detect/offline plan ausführen.
-- Technische Evidenz: Masterauftrag Phase D; bestehende EXE und PowerShell-5.1-Engine wiederverwendet.
-- Dateien/Module: SetupPlanFile.cs; SetupPlanContract.cs; SetupPlanDryRun.cs; SetupForm.cs; native Tests
-- Abhängigkeiten/Freigaben: CM-028; Server 2022 x64 Desktop Experience; Windows 11 ausdrücklich nicht unterstützt.
-- Akzeptanzkriterien: Keine Importwirkung vor Prüfung; keine Installation im importierten Modus; Snapshot/Schreibsperre/Reparse/Versions-/Target-/Closureprüfung; manuelle Bedienung erhalten.
-- Verifikation: Geteilte Bytefixtures, Windows-Dateisystem-/GUI-Tests, echte Offline-Workerplanung ohne Installer; keine Adminrechte nötig.
-
-Abschlussnachweis: [Audit](docs/audits/setup-plan-v1.md), Code 79bf3e1; Web-CI 43561655099 und vollständige Windows-CI 43561655089 erfolgreich. Implementiert/Getestet im autorisierten lokalen Umfang, keine Release-/Distributionsfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-030). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-031
 
 **Gemeinsame Contractfixtures und Integrationsnachweise** — P1; Status: **Done**; Komponente: QA/Dokumentation; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Webexport und nativer Import nutzen dieselben positiven/negativen Fixtures; vollständige vorhandene Workflows und Dokumentationsgrenzen prüfen.
-- Technische Evidenz: Masterauftrag Phase E; gemeinsamer valid-server-Export wird in TS byteinhaltlich und nativ vor Workerplanung geprüft.
-- Dateien/Module: tests/fixtures/setup-plan-v1; TS/API/Playwright-/C#-Tests; vorhandene CI; Architektur-/Auditdokumente
-- Abhängigkeiten/Freigaben: CM-027..030; GitHub-API-Forbidden als PR-Blocker, keine Freigaben erfinden.
-- Akzeptanzkriterien: Alle ausführbaren Gates tatsächlich grün; OS-/Provenienz-/Releasegrenzen sichtbar; separater reviewfähiger PR, kein Merge.
-- Verifikation: Kommandos und tatsächliche CI-Links im Setup-Plan-Audit; echte VM-/DPI-/Installationsabnahme nicht als bestanden ausgeben.
-
-Abschlussnachweis: [Audit](docs/audits/setup-plan-v1.md), Code 79bf3e1; Web-CI 43561655099 und vollständige Windows-CI 43561655089 erfolgreich. Die damalige PR-Erstellungsblockade ist durch den Eigentümer gemergten PR #12 erledigt (f744d63). Erneut geprüft: main-Web-CI 43562422332 und Windows-CI 43562422337 erfolgreich. Keine öffentliche Releasefreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-031). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-032
 
 **Windows-v1-Baseline nach PR #12 synchronisieren** — P1; Status: **Done**; Komponente: Dokumentation/Audit; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: gemergten Stand, CI-/Vertragsstatus und tatsächliche Folgefreigaben synchronisieren; historische Audits erhalten.
-- Technische Evidenz: main f744d63; PR #12 merged; Web-CI 43562422332 und Windows-CI 43562422337 erfolgreich; Centrality 12776e9, Datenmodell 75b91cf nur lesend geprüft.
-- Dateien/Module: REPO.md; ROADMAP.md; TASKS.md; Setup-Plan-/Vorschau-/Auditdokumentation.
-- Abhängigkeiten/Freigaben: nur lokale Dokumentationspflege; keine fremden Änderungen oder Release-/Installationsfreigabe.
-- Akzeptanzkriterien: CM-031 nicht fälschlich blockiert; Import/Dry-Run versus Installation/Release klar; stabile eindeutige IDs; reviewfähiger Branch/PR-Beschreibung bei API-Sperre.
-- Verifikation: lokale Links/Anker, Task-IDs/Status und git diff --check; Produktcode unverändert; aktuelle Nachweise im Baseline-Audit.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-032). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-033
 
 **Importierten Ausführungsvertrag ohne Aktivierung vorbereiten** — P1; Status: **Done**; Komponente: Nativer Reviewzustand/Sicherheitsvertrag; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Snapshot-/Katalog-/Ziel-gebundene read-only Reviewzustände und klare spätere Bestätigungsgrenze schaffen; keine Installationsfunktion registrieren.
-- Technische Evidenz: Masterauftrag B; main f744d63 hat bewusst gesperrte importierte Installation. Vorhandenes detect/offline plan wird wiederverwendet.
-- Dateien/Module: ImportedPlanExecutionReview.cs; zugehörige portable/Windows-Tests; docs/imported-plan-execution-contract.md
-- Abhängigkeiten/Freigaben: Ausführungsvertrag bleibt Proposed; Paket C und reale importierte Installation benötigen eigene Annahme/Phasenfreigabe. Keine zweite Engine.
-- Akzeptanzkriterien: Eigene unveränderliche Bytes; erneut validierte Katalog-/Zielbindung; vollständige eindeutige Beobachtungen; fehlende/unklare Detection, Rechte und Modi sichtbar; Abbruch/late results geschlossen; kein Execute-/Authorize-API.
-- Verifikation: 20 gezielte Fälle, portable/Windows-Komplettsuite und EXE-Selftests; kein realer Installer. Temporäre In-Process-Diagnose nur ergänzend, nicht als VSTest zählen.
-
-Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `d2c8aba`, [vollständige CI 43564728870](https://github.com/muk4li/configureMe/actions/runs/43564728870) erfolgreich. Temporärer Branchtrigger danach entfernt; Folgecommit nur Nachweise/Triggerbereinigung. Kein Main-Merge, keine Aktivierungs-/Release-/Zielsystemfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-033). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-034
 
 **Windows-11-Previewadapter ohne Registrierung vorbereiten** — P1; Status: **Done**; Komponente: Native Plattformvorbereitung; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Unabhängige Windows-11/x64-Kandidatenprüfung mit unveränderlichen Snapshots und begrenzten Fixturebeobachtungen implementieren; keine native Aktivierung.
-- Technische Evidenz: Main f744d63 modelliert Windows 11, verweigert nativen Import; generische Windowsmetadaten belegen keine Zielsystemunterstützung.
-- Dateien/Module: Windows11PreviewPreparation.cs; Tests; docs/windows11-preview-preparation.md
-- Abhängigkeiten/Freigaben: Echte Windows-11-Plattform-/Detection-/Dry-Run-Abnahme vor Registrierung; Installation separat. Katalog-/Import-/Worker-OS-Prüfungen bleiben unverändert.
-- Akzeptanzkriterien: Client/Build/x64 unterscheiden; alle Abhängigkeiten/unsupported erhalten; keine Serverstrategie als WinGet darstellen; falsche Architektur/unklare Beobachtungen verweigern; kein Installations-API.
-- Verifikation: 12 gezielte Fälle plus vorhandene Windows-/portable Komplettsuiten; synthetische Hostevidenz ist kein echter Windows-11-Nachweis.
-
-Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `c035c99`, [vollständige CI 43564860415](https://github.com/muk4li/configureMe/actions/runs/43564860415) erfolgreich. Temporärer Branchtrigger danach entfernt; Folgecommit nur Nachweise/Triggerbereinigung. Kein Main-Merge, keine Aktivierungs-/Release-/Zielsystemfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-034). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-035
 
 **Öffentliche Snapshot-Vertragsgrenzen synthetisch absichern** — P1; Status: **Done**; Komponente: Consumer-Contracttests/Datenentscheidung; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Konkrete Producer-/Consumer-Abweichungen mit synthetischen Beispielen und echten Consumer-Validatoren testen; produktiven Import gesperrt lassen.
-- Technische Evidenz: Centrality 12776e9 und Datenquelle 75b91cf nur lesend geprüft; ADR-002/D-007 weiter Proposed; Reihenfolge, Limits, Zielworkflow und Identitäten unterscheiden sich.
-- Dateien/Module: docs/integrations/public-snapshot-decision.md; tests/public-profile-boundaries.test.ts; synthetische Fixturedateien.
-- Abhängigkeiten/Freigaben: Keine externe Schemaannahme oder produktive Providerfreigabe; CM-003/023 bleiben blockierend für echten Import.
-- Akzeptanzkriterien: Konkrete Entscheidungsvorlage; source-shaped Daten und unbekannte Versionen/Revisionen nicht implizit akzeptieren; keine Kürzung/Alias-/Targetkonvertierung; keine privaten Profile kopieren.
-- Verifikation: Fünf gezielte Vitestfälle; Typecheck/Lint und vorhandene komplette Web-CI; keine Installer oder Secrets.
-
-Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `4848a0f`, [vollständige CI 43564368520](https://github.com/muk4li/configureMe/actions/runs/43564368520) erfolgreich. Temporärer Branchtrigger danach entfernt; Folgecommit nur Nachweise/Triggerbereinigung. Kein Main-Merge, keine Aktivierungs-/Release-/Zielsystemfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-035). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-036
 
 **Verifizierte Installerdatei bis zum Prozessende sperren** — P1; Status: **Done**; Komponente: Installer-Handoff/Sicherheit; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Bestätigten Inhaltsaustausch nach Verifikation durch deny-write/delete Handle während Prüfung und Installerwait verhindern.
-- Technische Evidenz: AF-006 erneut mit synthetischem PE und Mockrunner reproduziert; Parent-Namespace/ACL-Risiken separat offen.
-- Dateien/Module: Installation.psm1; installer-regressions.ps1; docs/audits/installer-handoff-lock.md
-- Abhängigkeiten/Freigaben: Keine echten Installer; Windows-Kernel-Sharingtests in PS5.1/7 erforderlich. Vollständiger CM-006 bleibt offen.
-- Akzeptanzkriterien: Mutationsversuche und vorhandene Writer vor Runner verweigern; unveränderte Bytes/Exitcodes/Reboot erhalten; Handle in allen Pfaden freigeben; keine Securitychecks lockern.
-- Verifikation: Bestehende 86 portable Assertions; neue deterministische Windowsfälle und vollständiger Windowsworkflow 43564614212 für d5c6a52 erfolgreich; keine Linux-Locks als Windowsbeleg.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-036). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-037
 
 **Geprüfte Installerbytes und Quellen im Bericht erhalten** — P1; Status: **Done**; Komponente: Installer-/Worker-/Report-Provenienz; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Additive lokale Prüfevidenz desselben Verifikationsvorgangs mit tatsächlichem Digest/Größe/Signatur und redigierter beobachteter Quelle erhalten, auch bei späterem Prozessfehler.
-- Technische Evidenz: CM-010: ursprüngliche Downloadfunktion verwirft finale validierte URI; Installresultat enthält nur Exit/Reboot. Kontrollierte Abhängigkeit auf Handoff-Branch ca290e3.
-- Dateien/Module: Downloads/Installation/GuiWorker/Logging/bootstrap; installer-provenance.ps1; Aggregate-Reporttest; docs/audits/installer-provenance.md
-- Abhängigkeiten/Freigaben: Zuerst Handoff-Reviewbranch übernehmen; keine Releaseauthentizität/Signierung. Build-/Toolchain-Provenienz und finale Apparchitektur bleiben CM-010 offen.
-- Akzeptanzkriterien: Bisherige Rückgaben/stdout erhalten; erwarteter Pfadhash weiter geprüft und gegen gehaltenen Stream gebunden; SignatureProvider exakt einmal; cached finale URI unbekannt lassen; userinfo/query/fragment entfernen; ungültige Signaturen nie als erfolgreich berichten.
-- Verifikation: 86 bestehende + 25 neue PS7-Fixtureassertions; Windows PS5.1/7, Worker-/Aggregate-Suiten und vollständiger Publishworkflow; Mismatch-Stream/Pfad vor Signer verweigert.
-
-Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `d8f79c9`, [vollständige CI 43565667258](https://github.com/muk4li/configureMe/actions/runs/43565667258) erfolgreich. Temporärer Branchtrigger danach entfernt; Folgecommit nur Nachweise/Triggerbereinigung. Kein Main-Merge, keine Aktivierungs-/Release-/Zielsystemfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-037). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-038
 
 **Release-Vertrauensplan und ausführbare Zielsystemmatrix vorbereiten** — P1; Status: **Done**; Komponente: Release/QA-Vorbereitung; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Unabhängige Signer-/Provenienz-/Distributionsgates und reproduzierbare nichtinstallierende sowie getrennt zu autorisierende reale VM-Szenarien konkretisieren.
-- Technische Evidenz: Main f744d63 ist unsigned Entwicklungsartefakt; CI ersetzt keine Publisheridentität oder frische VM-Abnahme.
-- Dateien/Module: docs/release-trust-plan.md; docs/qa/windows-v1-acceptance.md
-- Abhängigkeiten/Freigaben: Signer-/Schlüsselentscheidung, VMbereitstellung und echte Installationsfreigabe bleiben extern; CM-001/005 nicht als abgeschlossen ausgeben.
-- Akzeptanzkriterien: Konkrete Quelle/Build/Signatur/Verifikation/Rotation/Freigabe-Kette; Matrix für OS/DPI/Rechte/Version/Architektur/Wiederholung/Fehler mit sicheren ausführbaren Befehlen; keine Releaseaktivierung.
-- Verifikation: Dokumentationslinks/Status/Scope und git diff --check; vorhandener kompletter Windows-CI-Lauf 43564614212, keine neue echte Zielsystemausführung behauptet.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-038). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-039
 
 **Legacy-Downloadfehler und Installermodus verständlich anzeigen** — P1; Status: **Done**; Komponente: Geschütztes Wizard-UX; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Bestätigten leeren/HTML-/defekten JSON-Fehler benutzerverständlich behandeln; unerwartete Erfolgsausgaben nicht als ZIP herunterladen; Python/7-Zip-Anzeige an reale Modi anpassen.
-- Technische Evidenz: AF-009/011 und aktuelle setup-wizard.tsx: Pythonmanager/pauschal signed 7-Zip sowie ungeprüftes response.json bei Fehlern.
-- Dateien/Module: setup-wizard.tsx; legacy-bundle-response.ts; gezielte Antworttests.
-- Abhängigkeiten/Freigaben: Keine Auth-/Katalog-/Installerpolicyänderung; ZIP-Headerprüfung ist nur UX, keine Signatur-/Herkunftszusage.
-- Akzeptanzkriterien: Leere/HTML/trunkierte Fehler ohne rohen Parsertext; korrekte JSON-Fehler begrenzt erhalten; tatsächliche ZIPbytes erhalten; kein Navigation/Selektionswechsel während laufendem Download.
-- Verifikation: Sechs Response-Regressionstests mit realem ZIP-Kontrollfall; vollständige bestehende Webgates/Browsergrenzen. OAuth-State-Sicherheitsfrage CM-008 bleibt separat offen.
-
-Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `7742d44`, [vollständige CI 43565106502](https://github.com/muk4li/configureMe/actions/runs/43565106502) erfolgreich. Temporärer Branchtrigger danach entfernt; Folgecommit nur Nachweise/Triggerbereinigung. Kein Main-Merge, keine Aktivierungs-/Release-/Zielsystemfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-039). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-040
 
 **OAuth-Statevergleich gegen UTF8-Längenfehler härten** — P1; Status: **Done**; Komponente: Bestehender OAuth-Callback; Phase: [CM-1](ROADMAP.md#cm-1).
 
-- Beschreibung: Gleiche UTF16-Zeichenlängen mit unterschiedlichen UTF8-Bytelängen sicher ablehnen, ohne RangeError/500 und ohne Authentifizierungsumbau.
-- Technische Evidenz: Original main: zwei Unicode-GET-Fälle reproduzieren RangeError; sieben Kontrollfälle bestehen. Fix vergleicht Bufferlängen vor timingSafeEqual.
-- Dateien/Module: src/app/api/auth/github/callback/route.ts; tests/oauth-callback.test.ts
-- Abhängigkeiten/Freigaben: Nur bestehende Fehlergrenze; keine echten OAuth-Credentials oder Upstreamrequests, keine Allowlist-/Sessionlockerung.
-- Akzeptanzkriterien: Unpassender State führt zu sicherem Redirect und Cookie-Löschung ohne Upstream; gültiger ASCII-State durchläuft konfigurierte synthetische Session-/Allowlistkontrolle unverändert.
-- Verifikation: Neun echte GET-Pfadtests mit gemocktem Fetch, Rot/Grün-Nachweis; bestehende komplette Web-/Browsergates.
-
-Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `549a85b`, [vollständige CI 43565869811](https://github.com/muk4li/configureMe/actions/runs/43565869811) erfolgreich. Temporärer Branchtrigger danach entfernt; Folgecommit nur Nachweise/Triggerbereinigung. Kein Main-Merge, keine Aktivierungs-/Release-/Zielsystemfreigabe.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-040). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-041
 
@@ -530,26 +395,13 @@ Abschluss im begrenzten Vorbereitungs-/Fixumfang: Code `549a85b`, [vollständige
 
 **Linux-/Ubuntu-Provisionierung über lokalen Runner** — P1; Status: **Done** (2026-11-15: Apply auf `huu-server-01` erfolgreich, zweiter Dry-Run `no-changes`, Eigentümerlauf; Beleg [Prüfprotokoll](docs/audits/linux-runner.md)); Komponente: neuer Linux-Plan, Linux-Katalog, lokaler Runner; Phase: CM-6 (neu, siehe Centrality).
 
-- Beschreibung: Erster Linux-Weg für configureMe. Ein deklarativer, versionierter Plan richtet eine frisch per Autoinstall installierte Ubuntu-Server-24.04-VM ein: Basiswerkzeuge, offizielles Docker-APT-Repo, Docker Engine + Compose-Plugin, unattended-upgrades, optional Docker-Gruppe nur bei ausdrücklicher Planentscheidung. Ausgeführt durch einen **lokalen Runner auf der VM**, den der Eigentümer per SSH startet; das Webportal führt nichts aus.
-- Bezug auf die VM: Der Runner kommt per `git clone` eines festen configureMe-Commits auf die VM und läuft mit einem Plan aus dem Repo.
-- Auftrag/Quelle: Centrality [ADR-004](https://github.com/muk4li/centrality/blob/main/docs/decisions/ADR-004-HUU-FIRST-DEPLOY.md), O-024/O-025 (geprüft `6fee069`). Erster Einsatz: `huu-server-01`. Vertrag: [Linux-Plan v1](docs/linux-plan-contract.md) (**Accepted** 2026-11-14: eigenes Format, Python-3.12-Standardbibliothek, Docker-Gruppe `false` für huu-server-01, nur Docker-Pakete gepinnt).
-- Grenzen: keine frei definierbaren Shell-Befehle aus Plandaten; Paketdefinitionen und Quellen sind Anwendungscode (Ubuntu-Archiv, offizielles Docker-APT-Repo mit festem Schlüssel-Fingerprint); Dry-Run als Standard; ausdrückliche Bestätigung vor Root-Aktionen, keine Selbst-Elevation; idempotent; keine Secrets in Plan oder Bericht; kein Remote-Agent, kein VPN-Enrollment.
-- Abgrenzung: Autoinstall/cloud-init (myHome-Lab) übernimmt Platte, Benutzer, SSH-Key, Locale, openssh. **Firewall/ufw und Isolation gehören zu myHome-Lab**, nicht zu CM-042. Caddy und Apps kommen danach per Compose, nicht über configureMe. Hyper-V, VPN, Secrets nicht im Umfang.
-- Schnitt: (1) Vertrag Proposed → (2) Schema/Katalog/Validierung → (3) Runner mit Dry-Run → (4) Installationsschritte → (5) Doku/Anleitung. Teil 1 abgeschlossen (Vertrag Accepted); Teile 2–5 als aufeinander aufbauende PRs.
-- Akzeptanzkriterien: Plan validiert gegen ein Linux-Schema; Dry-Run zeigt alle Schritte ohne Änderung; zweiter Lauf ändert nichts; Erkennung prüft tatsächliche Versionen; Bericht trennt erfolgreich/bereits erfüllt/übersprungen/fehlgeschlagen; Tests ohne echte Installation; bestehende Web- und Windows-Gates unverändert grün.
-- Verifikation: Code aus gestapelten PRs #19–22/2780ec8 übernommen; 93 Python-Mocktests lokal bestanden. Vollständige CI im Integrations-PR; echte VM/Installation nicht ausgeführt, erneuter Vendor-Metadatenabruf HTTP 403.
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-042). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-043
 
 **Linux-Runner/Plan als geprüftes Bundle aus lokalem Portal** — P1; Status: **Done** (PR #28, `fb258aa`; Bundle per `scp` auf `huu-server-01` übertragen und ausgeführt), **keine** Freigabe für reale Installation oder öffentliche Distribution; Phase: CM-6.
 
-- Auftrag: Ubuntu-24.04/amd64-Profil im lokal auf dem Windows-Host betriebenen configureMe-Webportal auswählen und ein offline prüfbares Paket aus **Linux-Runner, `configureme/linux-plan` v1, Katalog, Manifest, Prüfsummen, Versions-/Commitnachweis und Prüfanleitung** herunterladen. Downloads sind keine Remote-Ausführung.
-- Verantwortung: configureMe für Plan, sichere Auswahl, Quelle und Paket; der Runner wird **auf der VM selbst** gestartet. Bestehende Windows-Plan-/ZIP-/OAuth-/Public-Preview-Grenzen bleiben unverändert.
-- Abhängigkeiten: akzeptierter CM-042-Vertrag, vorhandener/reviewter Linux-Runner und zugehöriger Katalog; CM-001-Provenienzgrenzen gelten weiterhin. Bundleexport kann nicht als implementiert gelten, solange CM-042 auf `main` fehlt.
-- Akzeptanz: reproduzierbares, eindeutiges Offline-Paket und server-/clientseitig strikte Ziel-/Abhängigkeits-/Katalogprüfung; negative Tests für falsches OS, kaputte/ausgetauschte Dateien, Katalogabweichung, unerlaubte Inhalte und Downloadzugriffe. Hash aus dem selben Bundle ersetzt **keinen** unabhängigen Herkunftsnachweis.
-- Tests: synthetische Portal-/Bundle-/Importtests ohne Installationsrechte; echter Download und Host-/VM-Test später separat nach Freigabe.
-- Technischer und Sicherheitsvertrag: [Lokaler Portal-Handoff](docs/huu-local-portal-handoff.md).
-- Detailvertrag: [CM-043 Linux-Bundle](docs/cm-043-linux-bundle-contract.md) (Accepted 2026-11-15: `scp`, lokaler Modus, alle acht Zusatzpakete).
+[Historische Aufgabenbeschreibung, Akzeptanzkriterien und Nachweise](https://github.com/muk4li/configureMe/blob/44c795df99a643acd406c04b2e46817e5baabcd9/TASKS.md#cm-043). Done bezeichnet den dokumentierten Aufgabenumfang, keine darüber hinausgehende Release-/Installations-/Betriebsfreigabe.
 
 ## CM-045
 

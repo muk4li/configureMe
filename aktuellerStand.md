@@ -13,6 +13,8 @@ Technischer Leitfaden: [REPO.md](REPO.md). Prüfprotokolle: [docs/audits/](docs/
 
 ## Protokoll (neueste zuerst)
 
+- 2026-12-04: Lean-Governance: selektiver Kontext, Statuskopf statt Historienpflicht; 25 im Index und Detail ausdrücklich als Done gekennzeichnete Aufgaben auf Status und unveränderliche Nachweislinks gekürzt, IDs und offene Aufgaben unverändert. Kein Code-/Installer-/API-/Host-Eingriff; keine neue Abnahme.
+
 - 2026-11-15: Erster echter Runner-Lauf auf `huu-server-01` (Eigentümer, Bundle aus `fb258aa`): Apply `succeeded`, zweiter Dry-Run `no-changes`. CM-042 und CM-043 Done; Folgepunkt CM-045 (Apply-Bericht ohne `actions`). Hyper-V-Gastdienste gehören zur Provisionierung (myHome-Lab HL-013), nicht in den Runner.
 - 2026-11-15: CM-043 implementiert (Branch `feat/cm-043-linux-bundle`): lokaler Modus `npm run local:linux` mit Seite `/linux`, reproduzierbares tar.gz mit Manifest, Runner prüft Manifest, acht Zusatzpakete als Katalogschritte (neuer Katalog-Hash `22e37f4a…`). Getestet mit Mocktests und Container-Dry-Run; nicht auf Windows oder `huu-server-01` geprüft.
 - 2026-11-15: CM-043 [Linux-Bundle-Vertrag](docs/cm-043-linux-bundle-contract.md) als Proposed; Eigentümer hat Transport `scp` (kein Tunnel, kein CM-044 nötig) und Zusatzpakete `jq`/`python3-venv` entschieden. Planformat v1 bleibt unverändert. Nur Doku.
