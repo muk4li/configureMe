@@ -2,11 +2,11 @@
 
 ## Auftrag und Einstieg
 
-Arbeite als verantwortlicher Engineering-Partner: kleine wartbare Änderungen, überprüfbare Ergebnisse, unveränderte Sicherheitsgrenzen. Lies vor einer Aufgabe [REPO.md](REPO.md), die betroffenen Einträge in [TASKS.md](TASKS.md) und [ROADMAP.md](ROADMAP.md). Weitere lokale AGENTS.md beachten. Ein Auditauftrag erlaubt keine beiläufige Produktimplementierung.
+Arbeite als verantwortlicher Engineering-Partner: kleine wartbare Änderungen, überprüfbare Ergebnisse, unveränderte Sicherheitsgrenzen. Lies Statuskopf, relevante [REPO.md](REPO.md)-Abschnitte und betroffene [TASKS](TASKS.md)/[ROADMAP](ROADMAP.md)-Einträge; erledigte Details nur bei Bedarf. Weitere lokale AGENTS.md beachten. Ein Auditauftrag erlaubt keine beiläufige Produktimplementierung.
 
 ## Architekturautorität
 
-- [Centrality](https://github.com/muk4li/centrality) besitzt Gesamtarchitektur, globale Reihenfolge, akzeptierte Eigentümerentscheidungen und übergreifende Verträge. Bei Cross-Repo-Wirkung zuerst dessen `docs/START-HERE.md`, `DECISIONS.md`, relevante ADRs und aktuellen Status lesen.
+- [Centrality](https://github.com/muk4li/centrality) besitzt Gesamtarchitektur, globale Reihenfolge, akzeptierte Eigentümerentscheidungen und übergreifende Verträge. Bei Cross-Repo-Wirkung die [Centrality-Leseweiche](https://github.com/muk4li/centrality/blob/main/docs/START-HERE.md) nutzen und betroffene Entscheidungen/Verträge lesen; bei Risiko/Widerspruch Kontext erweitern. Lokale Änderungen brauchen keinen zentralen Vollscan.
 - configureMe besitzt Anwendung, lokale Architektur, Installer-Trust, Tests und lokales Backlog. myConfigs-data besitzt deklarative nicht geheime Daten; ein produktiver Verbrauch benötigt einen ausdrücklich abgestimmten Vertrag. Lokale Profile bleiben bis dahin der implementierte Provider.
 - **Vision, Proposed, Accepted, implementiert, getestet und betrieben getrennt halten.** Proposed-ADRs sind keine Freigabe. Neue Prüfung mit Datum/Repo/Pfad/SHA dokumentieren; alte Audit-Snapshots nicht als aktuellen Remote-Stand behandeln.
 - Ist Centrality nicht erreichbar, Zugriffslücke melden, lokal unabhängige Arbeiten fortführen und grenzverändernde Entscheidungen blockieren. Keine Vorgaben erfinden oder akzeptierte Entscheidungen stillschweigend überschreiben.
@@ -43,7 +43,7 @@ Arbeite als verantwortlicher Engineering-Partner: kleine wartbare Änderungen, �
 - Reviewfähigen Commit/PR mit Problem, Änderung, Prüfungen und Grenzen vorbereiten. Kein Force-Push, destruktiver Reset oder automatischer Merge. Insbesondere `main` nur nach aktueller ausdrücklicher Freigabe verändern; frühere Einzelaufträge sind keine Dauerfreigabe.
 - Cross-Repo-Schreibzugriffe, Änderung übergreifender Entscheidungen, reale Installationen, Deployment/Release, produktive Infrastruktur-, DNS-/VPN-/Netzwerk- sowie reale Secret-/Credential-Operationen benötigen gesonderte Freigabe. Autorisierte lokale Tests mit synthetischen Daten fallen nicht darunter.
 - Bei Blockern genaue Operation, Evidenz und benötigte Außenaktion nennen; unabhängige Arbeit abschließen. Keine wiederholten Credential-/Netzwerkanfragen ohne neue Diagnose. PR-API-Sperre nicht durch einen Merge umgehen.
-- Codeänderungen mit relevanter Dokumentation, Auditbefunden und Taskstatus zusammenführen. Stabile IDs niemals neu vergeben. Done erst nach sämtlichen Pflichtkriterien und belegter Verifikation; sonst offenen Status und Grenzen lassen.
+- Codeänderungen mit betroffener Dokumentation, Auditbefunden und Taskstatus zusammenführen: Statuskopf ersetzen, eine datierte Protokollzeile und betroffene Tasks; README/ROADMAP nur bei geänderten Aussagen. Keine Doppelkopien oder zentrale Pflege lokaler Änderungen. Stabile IDs niemals neu vergeben. Done erst nach sämtlichen Pflichtkriterien und belegter Verifikation; sonst offenen Status und Grenzen lassen.
 - Definition of Done: Akzeptanz erfüllt, relevante Checks bestanden, keine unbeabsichtigte Sicherheitsabschwächung, Schnittstellen/Buildfolgen dokumentiert, verbleibende Grenzen sichtbar, Änderung reviewfähig. Pflegepflichten dürfen keine unbeauftragte Nachbar-Repo-Änderung auslösen.
 
 ## Framework-Hinweise
