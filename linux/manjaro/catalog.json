@@ -1,0 +1,199 @@
+{
+  "revision": "manjaro-preview-v1",
+  "packages": [
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "pacmanNames": [
+        "firefox"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "pacmanNames": [
+        "git"
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "pacmanNames": [
+        "vlc"
+      ]
+    },
+    {
+      "id": "unzip",
+      "name": "Unzip",
+      "pacmanNames": [
+        "unzip"
+      ]
+    },
+    {
+      "id": "zip",
+      "name": "Zip",
+      "pacmanNames": [
+        "zip"
+      ]
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "pacmanNames": [
+        "curl"
+      ]
+    },
+    {
+      "id": "wget",
+      "name": "wget",
+      "pacmanNames": [
+        "wget"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "pacmanNames": [
+        "python"
+      ]
+    },
+    {
+      "id": "python-pip",
+      "name": "Python pip",
+      "pacmanNames": [
+        "python-pip"
+      ]
+    },
+    {
+      "id": "github-cli",
+      "name": "GitHub CLI",
+      "pacmanNames": [
+        "github-cli"
+      ]
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale (client only)",
+      "pacmanNames": [
+        "tailscale"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "pacmanNames": [
+        "docker"
+      ]
+    },
+    {
+      "id": "docker-compose",
+      "name": "Docker Compose",
+      "pacmanNames": [
+        "docker-compose"
+      ]
+    },
+    {
+      "id": "htop",
+      "name": "htop",
+      "pacmanNames": [
+        "htop"
+      ]
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "pacmanNames": [
+        "jq"
+      ]
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep",
+      "pacmanNames": [
+        "ripgrep"
+      ]
+    },
+    {
+      "id": "base-devel",
+      "name": "Build tools",
+      "pacmanNames": [
+        "base-devel"
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code / Code (detect existing editor)",
+      "pacmanNames": [
+        "visual-studio-code-bin",
+        "code"
+      ]
+    },
+    {
+      "id": "node-24",
+      "name": "Node.js 24 (version manager)",
+      "pacmanNames": []
+    },
+    {
+      "id": "node-26",
+      "name": "Node.js 26 (version manager)",
+      "pacmanNames": []
+    },
+    {
+      "id": "npm",
+      "name": "npm (with Node.js)",
+      "pacmanNames": []
+    }
+  ],
+  "profiles": [
+    {
+      "id": "minimal",
+      "name": "Minimal",
+      "packageIds": [
+        "git",
+        "curl"
+      ]
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "packageIds": [
+        "firefox",
+        "git",
+        "vlc",
+        "unzip",
+        "zip",
+        "curl",
+        "wget",
+        "htop",
+        "jq"
+      ]
+    },
+    {
+      "id": "developer",
+      "name": "Developer workstation",
+      "packageIds": [
+        "firefox",
+        "git",
+        "vlc",
+        "unzip",
+        "zip",
+        "curl",
+        "wget",
+        "htop",
+        "jq",
+        "python",
+        "python-pip",
+        "github-cli",
+        "ripgrep",
+        "base-devel",
+        "vscode",
+        "node-24",
+        "node-26",
+        "npm",
+        "tailscale",
+        "docker",
+        "docker-compose"
+      ]
+    }
+  ]
+}

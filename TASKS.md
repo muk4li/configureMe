@@ -52,6 +52,12 @@ Priorität: P0 blockiert die betroffene Sicherheits-/Distributionsfreigabe; P1 w
 | [CM-042](#cm-042) | P1 | Done | CM-6 | Linux-/Ubuntu-Provisionierung über lokalen Runner (huu-server-01) |
 | [CM-043](#cm-043) | P1 | Done | CM-6 | Linux-Runner/Plan als geprüftes Bundle aus lokalem Portal |
 | [CM-044](#cm-044) | P1 | Blocked | CM-6 | Portalzugang aus Ubuntu-VM über kontrollierten LAN-Pfad |
+| [CM-046](#cm-046) | P1 | In Progress | CM-6 | Public Manjaro planning and local read-only comparison |
+| [CM-047](#cm-047) | P1 | Backlog | CM-6 | Manjaro idempotent local setup and Node versions |
+| [CM-048](#cm-048) | P1 | Backlog | CM-4 | Public hosting readiness (configureme.htbui.de proposed) |
+| [CM-049](#cm-049) | P2 | Backlog | CM-4 | authentik OIDC and user-scoped sessions |
+| [CM-050](#cm-050) | P2 | Backlog | CM-3 | Personal profiles, settings and device inventory |
+| [CM-051](#cm-051) | P3 | Blocked | CM-5 | Trusted-network functions (authentik + Tailscale) |
 
 ## CM-001
 
@@ -441,3 +447,27 @@ A/B-Abschlussnachweis: [Web-CI 43454638089](https://github.com/muk4li/configureM
 - Grundlage: [Centrality ADR-011](https://github.com/muk4li/centrality/blob/main/docs/decisions/ADR-011-ECOSYSTEM-FEEDBACK.md), [feetbackhurts v1](https://github.com/muk4li/feetbackhurts/blob/main/docs/CONTRACT.md); feste `appId=configure-me`.
 - Der spätere kleine Link „Feedback geben“ und Fehler-/Ideen-Dialog dürfen **keine** Geräteinformationen, geplante Aktionen, Profile, Installationsdaten, Geheimnisse, Tokens oder Querystrings automatisch versenden.
 - **Abhängigkeit:** öffentlicher feetbackhurts-POST-Ingest mit Security-, Datenschutz- und Restore-Freigabe (FH-003), danach eigener PR mit lokalem End-to-End-Test. Kein GitHub-Token im Browser.
+
+## CM-046
+
+In Progress. [Manjaro preview](docs/manjaro-preview.md): public selection, strict non-executable export, local read-only check, unit/browser tests. Done only after relevant CI and review; no physical acceptance claimed.
+
+## CM-047
+
+Backlog. Manjaro target-branch/package-source verification, explicit local dry-run/apply, no partial upgrades, idempotent verification. Python/pip, parallel Node 24/26 + npm (user-level manager), Tailscale client, existing VS Code detection, standard tools. No AUR or service activation by default. Separate local install authorization and public release gate CM-001/024.
+
+## CM-048
+
+Backlog. Public planning without login under proposed configureme.htbui.de; CM-002/041 and CM-013, HTTPS, proxy limits, anonymous/private isolation, health, deployment review in myCloud-Lab. Executable distribution stays gated.
+
+## CM-049
+
+Backlog. Proposed OIDC migration per Centrality ADR-007/008; use issuer+sub, server-side authorization, no tokens in browser storage, user isolation tests; public planner remains usable during identity outages.
+
+## CM-050
+
+Backlog. Multiple personal profiles, settings, per-device reports and history; authenticated user-scoped persistence, export/delete, backup and restore, explicit upload and redaction. CM-003/023 remain the separate Git snapshot contract; no real inventories in public Git.
+
+## CM-051
+
+Blocked. Proposed trusted features for authenticated and explicitly authorized users over a separately verified Tailscale path, not browser claims or forwarded-header trust. Private sources and controlled provisioning require CM-014, accepted Centrality boundary and negative authorization tests. No automatic VPN enrollment or remote execution.
