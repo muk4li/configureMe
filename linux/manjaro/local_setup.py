@@ -127,7 +127,12 @@ def setup(ids, os_id, machine, query, verify_repos, run, confirm, apply=False,
         finish(before, before, planned=planned)
         return 0
     if missing:
-        verify_repos()
+        try:
+            verify_repos()
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print(f"Repository check failed: {error}")
+            finish(before, before, failed=planned)
+            return 1
     if not confirm():
         finish(before, before, planned=planned, cancelled=True)
         return 2
@@ -176,7 +181,7 @@ def main():
         root = Path(__file__).resolve().parent
         vendor = root / "vendor/nvm.sh"
         bundled = (root / "MANIFEST.json").exists()
-        if bundled:
+        if bundled or vendor.exists() or (root / "plan.json").exists():
             verify(root)
         ids = read_preview(args.plan)
         os_id, machine = platform.freedesktop_os_release().get("ID"), platform.machine()

@@ -23,6 +23,16 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Record production dependency advisories (review gate)
+        if: runner.os == 'Linux'
+        run: npm audit --omit=dev --json > runtime-audit.json || true
+      - name: Retain production audit evidence
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-audit
+          path: runtime-audit.json
+          retention-days: 7
       - run: npx next typegen
       - run: npm run typecheck
       - run: npm run lint

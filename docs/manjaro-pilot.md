@@ -53,7 +53,7 @@ Node: existing active or standard nvm-managed major versions with functional sib
 
 ## Deployment handoff (myCloud-Lab agent)
 
-Build on trusted clean exact commit, no private profiles in context. Default image has no executable artifacts. **Only after release-gate approval** stage exact signed archive and signature into public/downloads/manjaro/ before Docker build. Never stage signing keys, allowed_signers or real inventory. Static files are public whenever present; the env flag controls links, NOT access. If staging unapproved artifacts, do not deploy that image publicly.
+Build on trusted clean exact commit, no private profiles in context. Default image has no downloadable executable artifacts. **Only after release-gate approval** stage exact signed archive and signature into manjaro-downloads/ before Docker build. Never stage signing keys, allowed_signers or real inventory. Only the two fixed artifact names can be served; the app returns 404 unless the explicit publish flag is 1 and both files exist. Never stage unapproved artifacts. The flag is not an authenticity check.
 
 ```bash
 docker build --label org.opencontainers.image.revision="$(git rev-parse HEAD)" -t configureme:$(git rev-parse HEAD) .

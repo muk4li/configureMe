@@ -28,6 +28,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3101/api/profiles)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:3101/api/bootstrap)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3101/linux)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3101/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz)" = 404
       - name: Container logs
         if: failure()
         run: docker compose logs --no-color

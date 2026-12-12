@@ -57,4 +57,5 @@ __pycache__/
 /linux-runner-report.txt
 
 # Owner-approved signed artifacts are staged only for the deployment image.
-/public/downloads/manjaro/
+/manjaro-downloads/*
+!/manjaro-downloads/.gitkeep

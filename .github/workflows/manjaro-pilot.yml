@@ -48,8 +48,8 @@ jobs:
       - name: Serve synthetic signed fixture in isolated container
         shell: bash
         run: |
-          mkdir -p public/downloads/manjaro
-          cp "$RUNNER_TEMP/pilot/"configureme-manjaro-pilot-v1.tar.gz{,.sig} public/downloads/manjaro/
+          mkdir -p manjaro-downloads
+          cp "$RUNNER_TEMP/pilot/"configureme-manjaro-pilot-v1.tar.gz{,.sig} manjaro-downloads/
           cp .env.example .env
           sed -i 's|^APP_URL=.*|APP_URL=http://127.0.0.1:3101|; s|^HOST_PORT=.*|HOST_PORT=3101|' .env
           printf '\nCONFIGUREME_MANJARO_PILOT_PUBLISHED=1\n' >> .env
@@ -59,6 +59,11 @@ jobs:
           curl -fsS "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz" -o "$RUNNER_TEMP/download.tar.gz"
           curl -fsS "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz.sig" -o "$RUNNER_TEMP/download.tar.gz.sig"
           ssh-keygen -Y verify -f "$RUNNER_TEMP/pilot/allowed" -I configureme-owner -n configureme-manjaro-pilot -s "$RUNNER_TEMP/download.tar.gz.sig" < "$RUNNER_TEMP/download.tar.gz"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/downloads/manjaro/not-an-artifact")" = 404
+          sed -i 's/^CONFIGUREME_MANJARO_PILOT_PUBLISHED=1$/CONFIGUREME_MANJARO_PILOT_PUBLISHED=0/' .env
+          docker compose up -d --force-recreate --wait --wait-timeout 120
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz.sig")" = 404
       - name: Cleanup test-only key and container
         if: always()
         run: |

@@ -89,3 +89,21 @@ class LocalSetupTests(unittest.TestCase):
         self.assertEqual(result["node-24"]["state"], "installed")
         self.assertEqual(result["node-26"]["state"], "missing")
         self.assertEqual(result["npm"]["state"], "review-version-manager")
+
+    def test_pacman_repeat_is_idempotent(self):
+        packages = {}
+        def query():
+            return dict(packages)
+        def run(command):
+            packages["git"] = "2"
+            return 0
+        runner = Mock(side_effect=run)
+        approval, verify = Mock(return_value=True), Mock()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(setup.setup(["git"], "manjaro", "x86_64", query,
+                                        verify, runner, approval, True), 0)
+            self.assertEqual(setup.setup(["git"], "manjaro", "x86_64", query,
+                                        verify, runner, approval, True), 0)
+        runner.assert_called_once()
+        verify.assert_called_once()
+        approval.assert_called_once()
