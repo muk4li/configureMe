@@ -1,0 +1,36 @@
+name: Container preview smoke
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure isolated public preview
+        run: |
+          cp .env.example .env
+          sed -i 's|^APP_URL=.*|APP_URL=http://127.0.0.1:3101|; s|^HOST_PORT=.*|HOST_PORT=3101|' .env
+          docker compose config --quiet
+      - name: Build and start loopback container
+        run: docker compose up --build -d --wait --wait-timeout 120
+      - name: Check public and private boundaries
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:3101/api/health
+          curl --fail --silent --show-error http://127.0.0.1:3101/manjaro >/dev/null
+          curl --fail --silent --show-error -H 'Origin: http://127.0.0.1:3101' -H 'Content-Type: application/json' --data '{"packageIds":["git"]}' http://127.0.0.1:3101/api/public/manjaro | python3 -c 'import json,sys; p=json.load(sys.stdin); assert p["executable"] is False and p["packageIds"] == ["git"]'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3101/api/profiles)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:3101/api/bootstrap)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3101/linux)" = 404
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop isolated container
+        if: always()
+        run: docker compose down --volumes

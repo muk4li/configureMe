@@ -16,4 +16,35 @@ Developer workstation includes Python/pip, Git, GitHub CLI, Node.js 24 and 26, n
 
 ASUS Manjaro laptop is the intended first physical acceptance device; exact model, architecture and installed state remain unverified. No device-specific data is published by this feature.
 
-Next: validate package availability on the target Manjaro branch, implement a local dry-run adapter, then explicit local apply after trust and package-update policy review. No partial upgrades, no automated AUR, no public executable release without CM-001/CM-024. See [product roadmap](../ROADMAP.md).
+## Local setup candidate (CM-047, review/target acceptance pending)
+
+Use the source checkout from a reviewed commit, never an executable downloaded from the anonymous portal. On the Manjaro laptop as an ordinary user:
+
+```bash
+python3 linux/manjaro/local_setup.py --plan ~/Downloads/configureme-manjaro-preview.json
+```
+
+This dry-run only reads the local package database. Before applying, review Manjaro stable-update announcements, ensure a current backup and AC power. If the printed transaction is acceptable:
+
+```bash
+python3 linux/manjaro/local_setup.py --plan ~/Downloads/configureme-manjaro-preview.json --apply
+```
+
+Type APPLY and review Pacman's own interactive transaction prompts. The tool uses `sudo pacman -Syu --needed` only for missing catalog packages. This can update the whole system and prompt about replacements; decline unexpected changes. It never uses --noconfirm, adds repositories, changes signing policy, explicitly removes packages, activates services or changes Docker groups. Only standard configured repository names core/extra/(optional) multilib are accepted; their actual URLs, trust configuration and target branch must be reviewed by the operator. Availability may vary by branch. No missing Pacman packages means no transaction. A second dry-run should report no missing Pacman packages after success. No guarantee of rollback.
+
+Node/npm and VS Code remain explicitly manual. If a trusted nvm installation is already available in your ordinary shell:
+
+```bash
+nvm install 24
+nvm install 26
+nvm alias default 24
+nvm use 24
+node --version
+npm --version
+nvm exec 26 node --version
+nvm exec 26 npm --version
+```
+
+If nvm is absent, review the [official nvm documentation](https://github.com/nvm-sh/nvm) first. Do not use sudo for nvm/npm. Tailscale service activation and login remain separate operator actions.
+
+No real target installation is verified yet. Public executable releases remain blocked by CM-001/CM-024. See [product roadmap](../ROADMAP.md).

@@ -53,7 +53,7 @@ Priorität: P0 blockiert die betroffene Sicherheits-/Distributionsfreigabe; P1 w
 | [CM-043](#cm-043) | P1 | Done | CM-6 | Linux-Runner/Plan als geprüftes Bundle aus lokalem Portal |
 | [CM-044](#cm-044) | P1 | Blocked | CM-6 | Portalzugang aus Ubuntu-VM über kontrollierten LAN-Pfad |
 | [CM-046](#cm-046) | P1 | In Progress | CM-6 | Public Manjaro planning and local read-only comparison |
-| [CM-047](#cm-047) | P1 | Backlog | CM-6 | Manjaro idempotent local setup and Node versions |
+| [CM-047](#cm-047) | P1 | In Progress | CM-6 | Manjaro idempotent local setup and Node versions |
 | [CM-048](#cm-048) | P1 | Backlog | CM-4 | Public hosting readiness (configureme.htbui.de proposed) |
 | [CM-049](#cm-049) | P2 | Backlog | CM-4 | authentik OIDC and user-scoped sessions |
 | [CM-050](#cm-050) | P2 | Backlog | CM-3 | Personal profiles, settings and device inventory |
@@ -454,7 +454,7 @@ In Progress. [Manjaro preview](docs/manjaro-preview.md): public selection, stric
 
 ## CM-047
 
-Backlog. Manjaro target-branch/package-source verification, explicit local dry-run/apply, no partial upgrades, idempotent verification. Python/pip, parallel Node 24/26 + npm (user-level manager), Tailscale client, existing VS Code detection, standard tools. No AUR or service activation by default. Separate local install authorization and public release gate CM-001/024.
+In Progress. Local Pacman dry-run and interactive apply candidate implemented with mock tests; no target acceptance. Node/npm and VS Code remain manual. Manjaro target-branch/package-source verification, explicit local dry-run/apply, no partial upgrades, idempotent verification. Python/pip, parallel Node 24/26 + npm (user-level manager), Tailscale client, existing VS Code detection, standard tools. No AUR or service activation by default. Separate local install authorization and public release gate CM-001/024.
 
 ## CM-048
 

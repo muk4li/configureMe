@@ -1,6 +1,6 @@
 # Aktueller Stand – configureMe
 
-**Feature-Branch 2026-12-11:** CM-046 adds a Manjaro public preview and read-only local checker; review/CI pending. CM-047..051 track installation, hosting, identity, profiles/inventory and trusted network. No production deployment or real target installation. Base main `232bd7c6`.
+**Feature-Branch 2026-12-12:** CM-046 preview passed Linux, web and Windows CI on `e6c0271`. CM-047 adds a local interactive Pacman setup candidate; fresh CI/target acceptance pending. CM-047..051 track installation, hosting, identity, profiles/inventory and trusted network. No production deployment or real target installation. Base main `232bd7c6`.
 
 **Dokumentationsabgleich:** 2026-11-22 · aktueller `main` [`ccdd03b`](https://github.com/muk4li/configureMe/commit/ccdd03b5f816b46051db78c355943b008f41311f) (keine neue Code-/Live-Prüfung). Die nachstehenden Ausführungsergebnisse bleiben historische Prüfungen vom 15.11.; `huu-server-01` wurde laut [Centrality CURRENT-STATE](https://github.com/muk4li/centrality/blob/main/CURRENT-STATE.md) am 20.11. abgeschaltet und ist **kein** aktueller Betriebsdienst. UI-Feedback nach ADR-011 nur als `CM-FB1` vorgemerkt; der öffentliche feetbackhurts-Ingest ist nicht freigegeben.
 
@@ -14,6 +14,8 @@
 Technischer Leitfaden: [REPO.md](REPO.md). Prüfprotokolle: [docs/audits/](docs/audits/).
 
 ## Protokoll (neueste zuerst)
+
+- 2026-12-12: CM-047 local Pacman candidate and CM-048 Docker smoke gate; no production deployment or real target installation. Fresh CI pending.
 
 - 2026-12-11: Manjaro preview and product backlog extended; no change to Ubuntu/Windows execution or release gates. Local and CI results pending.
 

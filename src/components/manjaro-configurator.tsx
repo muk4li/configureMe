@@ -85,6 +85,6 @@ export function ManjaroConfigurator() {
     <p>{selected.length} selected. No automatic installation, AUR, package removal, VPN login, service activation or Docker group changes.</p>
     <button className="button button-primary" type="button" disabled={busy || !ready || selected.length === 0} onClick={download}>Export Manjaro preview JSON</button>
     <p role="status">{message || note}</p>
-    <p>For a local, read-only comparison, use the Manjaro preview checker from the reviewed source checkout. No sudo required.</p>
+    <p>For local comparison and the separately confirmed Pacman setup candidate, see the Manjaro instructions in the reviewed source checkout. The browser never authorizes installation.</p>
   </section>;
 }
