@@ -1,4 +1,4 @@
-"""Local, interactive Manjaro setup from a preview selection. No browser authority."""
+"""Interactive Manjaro setup from a preview selection. No browser authority."""
 import argparse
 import json
 import os
@@ -7,7 +7,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from check import PACKAGES, compare, read_preview
+from check import PACKAGES, compare, read_preview, hardware
+import node_setup
+from verify_manifest import verify
 
 PACMAN = "/usr/bin/pacman"
 SUDO = "/usr/bin/sudo"
@@ -39,49 +41,126 @@ def check_repositories():
     repos = set(result.stdout.split())
     if not {"core", "extra"} <= repos or not repos <= KNOWN_REPOS:
         raise ValueError("Unexpected configured repositories; review manually")
+    for directive in ("IgnorePkg", "IgnoreGroup"):
+        value = subprocess.run([PACMAN_CONF, directive], check=True,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        if value:
+            raise ValueError(f"{directive} is configured; review full update manually")
 
 
 def show(report):
     for item in report:
         versions = ", ".join(x["package"] + "=" + x["version"] for x in item["matches"])
         print(f"{item['id']}: {item['state']}" + (f" ({versions})" if versions else ""))
-    manual = [item["id"] for item in report if item["id"] in MANUAL]
-    if manual:
-        print("Manual review required: " + ", ".join(manual))
 
 
-def setup(ids, os_id, machine, query, verify_repos, run, confirm, apply=False):
-    report = compare(ids, os_id, machine, query)
-    show(report)
-    missing = missing_packages(report)
-    if not missing:
-        print("No missing Pacman packages; no changes made.")
-        return 0
+def finish(before, after, failed=(), planned=(), cancelled=False):
+    old = {item["id"]: item["state"] for item in before}
+    result = {"existing": [], "installed": [], "failed": [], "manual": [], "planned": []}
+    for item in after:
+        key = item["id"]
+        if item["state"] == "installed":
+            result["existing" if old[key] == "installed" else "installed"].append(item)
+        elif key in failed:
+            result["failed"].append(item)
+        elif key in planned:
+            result["planned"].append(item)
+        else:
+            result["manual"].append(item)
+    result["cancelled"] = cancelled
+    if "tailscale" in old:
+        print("Tailscale manual activation after package installation:")
+        print("  sudo systemctl enable --now tailscaled")
+        print("  sudo tailscale up")
+    if any(key in old for key in ("node-24", "node-26")):
+        print('For ConfigureMe-managed Node versions (if installed):')
+        print('  export NVM_DIR="$HOME/.local/share/configureme/nvm"')
+        print('  . "$NVM_DIR/nvm.sh" --no-use')
+        print('  nvm use 24  # or: nvm use 26')
+        print("Existing shell configuration is unchanged.")
+    if "python" in old:
+        print("Python project environments: python -m venv .venv")
+    if "docker" in old:
+        print("Docker service and user/group permissions remain manual.")
+    print("REPORT_JSON=" + json.dumps(result, sort_keys=True))
+    return result
+
+
+def setup(ids, os_id, machine, query, verify_repos, run, confirm, apply=False,
+          node_probe=None, node_install=None):
+    def inspect():
+        report = compare(ids, os_id, machine, query)
+        if node_probe is not None:
+            nodes = node_probe(ids)
+            for item in report:
+                if item["id"] in nodes:
+                    item.update(nodes[item["id"]])
+        return report
+
+    def missing_nodes(report):
+        return [int(item["id"].split("-")[1]) for item in report
+                if node_install is not None and item["id"] in {"node-24", "node-26"}
+                and item["state"] == "missing"]
+
+    before = inspect()
+    show(before)
+    missing = missing_packages(before)
+    nodes = missing_nodes(before)
+    planned = [item["id"] for item in before
+               if item["state"] == "missing" and item["id"] not in MANUAL]
+    planned += [f"node-{major}" for major in nodes]
+    if nodes and "npm" in ids:
+        planned.append("npm")
     command = [SUDO, PACMAN, "-Syu", "--needed", "--", *missing]
-    print("Proposed command: " + " ".join(command))
-    print("This refreshes package databases and may upgrade the whole system.")
+    if missing:
+        print("Proposed command: " + " ".join(command))
+        print("This refreshes package databases and may upgrade the whole system.")
+    if nodes:
+        print("Proposed user-level Node majors: " + ", ".join(map(str, nodes)) +
+              " (npm included; pinned bundled nvm; no shell profile changes)")
+    if not missing and not nodes:
+        print("No automatic changes planned.")
+        finish(before, before)
+        return 0
     if not apply:
         print("Dry-run only; no changes made.")
+        finish(before, before, planned=planned)
         return 0
-    verify_repos()
+    if missing:
+        verify_repos()
     if not confirm():
-        print("Cancelled; no changes made.")
+        finish(before, before, planned=planned, cancelled=True)
         return 2
-    # Recheck after the user's review; do not silently apply a changed selection.
-    current = compare(ids, os_id, machine, query)
-    if missing_packages(current) != missing:
+    current = inspect()
+    if missing_packages(current) != missing or missing_nodes(current) != nodes:
         print("Installed state changed; rerun the preview.")
+        finish(before, current, planned=planned, cancelled=True)
         return 2
-    if run(command) != 0:
+    failed = []
+    if missing and run(command) != 0:
         print("Pacman failed or was cancelled; inspect output before retrying.")
+        after = inspect()
+        finish(before, after, failed=planned)
         return 1
-    after = compare(ids, os_id, machine, query)
-    show(after)
+    after = inspect() if missing else current
     if missing_packages(after):
-        print("Verification failed: selected Pacman packages still missing.")
+        finish(before, after, failed=planned)
         return 1
-    print("Selected Pacman packages verified. Manual items remain separate.")
-    return 0
+    for major in nodes:
+        try:
+            if not node_install(major):
+                failed.append(f"node-{major}")
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print(f"Node {major} failed: {error}")
+            failed.append(f"node-{major}")
+    if nodes:
+        after = inspect()
+        failed.extend(f"node-{major}" for major in missing_nodes(after))
+        if failed and "npm" in ids:
+            failed.append("npm")
+    show(after)
+    result = finish(before, after, failed=failed)
+    return 1 if result["failed"] else 0
 
 
 def main():
@@ -94,12 +173,21 @@ def main():
     if args.apply and not (sys.stdin.isatty() and sys.stdout.isatty()):
         parser.exit(2, "Apply requires an interactive terminal.\n")
     try:
+        root = Path(__file__).resolve().parent
+        vendor = root / "vendor/nvm.sh"
+        bundled = (root / "MANIFEST.json").exists()
+        if bundled:
+            verify(root)
         ids = read_preview(args.plan)
-        return setup(ids, platform.freedesktop_os_release().get("ID"), platform.machine(),
-                     installed_packages, check_repositories,
+        os_id, machine = platform.freedesktop_os_release().get("ID"), platform.machine()
+        if os_id != "manjaro" or machine != "x86_64":
+            raise ValueError("Only Manjaro x86_64 is supported")
+        print("HARDWARE_JSON=" + json.dumps(hardware(), sort_keys=True))
+        return setup(ids, os_id, machine, installed_packages, check_repositories,
                      lambda command: subprocess.run(command, check=False).returncode,
-                     lambda: input("Review full system upgrade and install? Type APPLY: ") == "APPLY",
-                     args.apply)
+                     lambda: input("Review above changes, full system upgrade if applicable? Type APPLY: ") == "APPLY",
+                     args.apply, node_probe=node_setup.probe,
+                     node_install=(lambda major: node_setup.install(major, vendor)) if bundled else None)
     except (OSError, ValueError, RecursionError, subprocess.SubprocessError) as error:
         print(f"Setup stopped: {error}", file=sys.stderr)
         return 1

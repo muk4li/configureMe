@@ -53,7 +53,7 @@ def compare(ids, os_id, machine, query, which=shutil.which):
         matches = [{"package": name, "version": installed[name]}
                    for name in PACKAGES[item] if name in installed]
         if item == "vscode":
-            state = "review-editor" if matches or which("code") else "not-detected"
+            state = "installed" if matches or which("code") else "review-editor"
         elif not PACKAGES[item]:
             state = "review-version-manager"
         else:

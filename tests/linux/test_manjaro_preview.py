@@ -13,7 +13,7 @@ SPEC.loader.exec_module(CHECK)
 class ManjaroPreviewTests(unittest.TestCase):
     def plan(self, **overrides):
         return {"formatId": "configureme/manjaro-preview", "schemaVersion": 1,
-                "executable": False, "catalogRevision": "manjaro-preview-v1",
+                "executable": False, "catalogRevision": "manjaro-preview-v2",
                 "target": {"os": "manjaro", "architecture": "x86_64"},
                 "packageIds": ["firefox", "git"], **overrides}
 
@@ -47,7 +47,7 @@ class ManjaroPreviewTests(unittest.TestCase):
             "manjaro", "x86_64", lambda: {"git": "2.0", "code": "1.0"}, lambda _: None)
         self.assertEqual([x["state"] for x in result],
             ["installed", "review-version-manager", "review-version-manager", "review-version-manager",
-             "missing", "review-editor"])
+             "missing", "installed"])
         self.assertEqual(result[0]["matches"][0]["version"], "2.0")
 
     def test_profile_catalog_references(self):

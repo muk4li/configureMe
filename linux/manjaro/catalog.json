@@ -1,5 +1,5 @@
 {
-  "revision": "manjaro-preview-v1",
+  "revision": "manjaro-preview-v2",
   "packages": [
     {
       "id": "firefox",
@@ -142,6 +142,13 @@
       "id": "npm",
       "name": "npm (with Node.js)",
       "pacmanNames": []
+    },
+    {
+      "id": "python-pipx",
+      "name": "pipx (isolated Python CLI environments)",
+      "pacmanNames": [
+        "python-pipx"
+      ]
     }
   ],
   "profiles": [
@@ -192,7 +199,8 @@
         "npm",
         "tailscale",
         "docker",
-        "docker-compose"
+        "docker-compose",
+        "python-pipx"
       ]
     }
   ]

@@ -5,7 +5,7 @@ describe("Manjaro planning", () => {
   it("exports deterministic non-executable selections", () => {
     expect(createManjaroPreview({ packageIds: ["git", "firefox"] })).toEqual({
       formatId: "configureme/manjaro-preview", schemaVersion: 1, executable: false,
-      catalogRevision: "manjaro-preview-v1", target: { os: "manjaro", architecture: "x86_64" },
+      catalogRevision: "manjaro-preview-v2", target: { os: "manjaro", architecture: "x86_64" },
       packageIds: ["firefox", "git"],
     });
   });

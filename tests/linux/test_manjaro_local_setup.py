@@ -59,5 +59,33 @@ class LocalSetupTests(unittest.TestCase):
             with patch.object(setup.subprocess, "run", return_value=Mock(stdout=repos)):
                 with self.assertRaises(ValueError):
                     setup.check_repositories()
-        with patch.object(setup.subprocess, "run", return_value=Mock(stdout="core\nextra\nmultilib\n")):
+        with patch.object(setup.subprocess, "run", side_effect=[Mock(stdout="core\nextra\nmultilib\n"), Mock(stdout=""), Mock(stdout="")]):
             setup.check_repositories()
+
+    def test_node_only_apply_and_repeat(self):
+        found = set()
+        def probe(ids):
+            return {f"node-{major}": {"state": "installed" if major in found else "missing", "matches": []}
+                    for major in (24, 26)}
+        def install(major):
+            found.add(major)
+            return True
+        query, verify, run, approval = Mock(return_value={}), Mock(), Mock(), Mock(return_value=True)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(setup.setup(["node-24", "node-26"], "manjaro", "x86_64", query,
+                                        verify, run, approval, True, probe, install), 0)
+            approval.reset_mock()
+            self.assertEqual(setup.setup(["node-24", "node-26"], "manjaro", "x86_64", query,
+                                        verify, run, approval, True, probe, install), 0)
+        self.assertEqual(found, {24, 26})
+        approval.assert_not_called()
+        run.assert_not_called()
+        verify.assert_not_called()
+
+    def test_node_probe_preserves_existing(self):
+        result = setup.node_setup.probe(["node-24", "node-26", "npm"], Path("/tmp"),
+            check=lambda path, home: {"package": "node/npm", "version": "v24.2.0 / npm 11.0.0"},
+            paths=[Path("/usr/bin/node")])
+        self.assertEqual(result["node-24"]["state"], "installed")
+        self.assertEqual(result["node-26"]["state"], "missing")
+        self.assertEqual(result["npm"]["state"], "review-version-manager")
