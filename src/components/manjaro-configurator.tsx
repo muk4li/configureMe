@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { createManjaroPreview, manjaroCatalog, manjaroSelectionSchema } from "@/lib/manjaro-preview";
 
-const key = "configureme:manjaro-selection:v1";
+const key = "configureme:manjaro-selection:v2";
 const initial = { ids: [...manjaroCatalog.profiles[2].packageIds], ready: false, note: "" };
 let current = initial;
 const listeners = new Set<() => void>();
@@ -33,7 +33,7 @@ function save(ids: string[]) {
   listeners.forEach(listener => listener());
 }
 
-export function ManjaroConfigurator() {
+export function ManjaroConfigurator({ bundleAvailable = false }: { bundleAvailable?: boolean }) {
   const { ids: selected, ready, note } = useSyncExternalStore(subscribe, () => current, () => initial);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -66,7 +66,7 @@ export function ManjaroConfigurator() {
   }
   return <section className="linux-bundle" data-testid="manjaro-configurator" data-ready={ready}>
     <h1>Manjaro workstation</h1>
-    <p>Choose a starting profile and customize your packages. This is a planning preview for Manjaro x86_64, not an installer. Package availability and versions on the target branch have not yet been verified.</p>
+    <p>Choose a starting profile and customize your packages. Plan your Manjaro x86_64 developer workstation. Installation runs locally after review; package availability depends on your Manjaro branch.</p>
     <fieldset disabled={busy || !ready}>
       <legend>Starting profile</legend>
       <p>Applying a profile replaces this selection. You can then change individual packages.</p>
@@ -79,12 +79,20 @@ export function ManjaroConfigurator() {
           save(event.target.checked ? [...selected, item.id] : selected.filter(id => id !== item.id));
           setMessage("");
         }} />
-        <span>{item.name}<small>{item.pacmanNames.length ? item.pacmanNames.join(" / ") : "Local version-manager review required"}</small></span>
+        <span>{item.name}<small>{item.pacmanNames.length ? item.pacmanNames.join(" / ") : "Node/npm: isolated user-level version manager; npm follows Node"}</small></span>
       </label>)}
     </fieldset>
     <p>{selected.length} selected. No automatic installation, AUR, package removal, VPN login, service activation or Docker group changes.</p>
     <button className="button button-primary" type="button" disabled={busy || !ready || selected.length === 0} onClick={download}>Export Manjaro preview JSON</button>
     <p role="status">{message || note}</p>
-    <p>For local comparison and the separately confirmed Pacman setup candidate, see the Manjaro instructions in the reviewed source checkout. The browser never authorizes installation.</p>
+    <fieldset>
+      <legend>Local setup · owner pilot</legend>
+      {bundleAvailable ? <>
+        <p>Download both files and verify the signature before extraction using the owner-approved key from a separate trusted channel. The default Developer plan is included. For your checkbox changes, use the JSON exported above.</p>
+        <a className="button button-primary" href="/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz" download>Download signed pilot bundle</a>
+        <a className="button button-quiet" href="/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz.sig" download>Download signature</a>
+      </> : <p role="status">Executable download is not released. The selection JSON is available now; use only the separately authenticated owner-pilot bundle.</p>}
+      <p>Read the <a href="https://github.com/muk4li/configureMe/blob/main/docs/manjaro-pilot.md">verification and local setup instructions</a>. Never run an unverified archive. The browser never authorizes installation.</p>
+    </fieldset>
   </section>;
 }

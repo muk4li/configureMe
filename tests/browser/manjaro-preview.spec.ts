@@ -25,3 +25,9 @@ test("rejects invalid anonymous Manjaro request", async ({ request }) => {
   expect((await request.post("/api/public/manjaro", { headers: { origin: "http://127.0.0.1:3100" },
     data: { packageIds: ["git"], command: "pacman" } })).status()).toBe(400);
 });
+
+test("unsigned public preview has no executable download link", async ({ page }) => {
+  await page.goto("/manjaro");
+  await expect(page.getByText("Executable download is not released.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Download signed pilot bundle" })).toHaveCount(0);
+});

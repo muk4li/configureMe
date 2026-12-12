@@ -48,3 +48,7 @@ nvm exec 26 npm --version
 If nvm is absent, review the [official nvm documentation](https://github.com/nvm-sh/nvm) first. Do not use sudo for nvm/npm. Tailscale service activation and login remain separate operator actions.
 
 No real target installation is verified yet. Public executable releases remain blocked by CM-001/CM-024. See [product roadmap](../ROADMAP.md).
+
+## Owner pilot follow-up
+
+See [Manjaro pilot](manjaro-pilot.md) for the current bundle, Node runner, verification and deployment instructions. Earlier manual-only notes above describe the previous candidate.
