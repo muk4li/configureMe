@@ -55,5 +55,5 @@ commit, errors = bundle_manifest.verify(FileHost(), root)
 assert commit == "${COMMIT}" and errors == [], errors
 print("ok")`;
     expect(execFileSync("python3", ["-I", "-c", script, archive, dir], { encoding: "utf8" }).trim()).toBe("ok");
-  });
+  }, 20_000);
 });

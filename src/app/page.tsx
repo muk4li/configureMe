@@ -15,6 +15,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ a
       <a className="button button-quiet" href="/api/auth/github">Private portal · optional sign-in</a>
     </header>
     {auth && authMessages[auth] && <p className="notice" role="status">{authMessages[auth]}</p>}
+    <nav aria-label="Operating system" className="notice"><Link href="/manjaro">Manjaro Linux · workstation preview</Link></nav>
     <PublicConfigurator />
     <footer className="site-footer"><span>Plan in your browser. Review and run locally, when released.</span><a href="https://github.com/muk4li/configureMe">Source on GitHub</a></footer>
   </main>;

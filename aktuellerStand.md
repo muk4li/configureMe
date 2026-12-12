@@ -1,5 +1,7 @@
 # Aktueller Stand – configureMe
 
+**Feature-Branch 2026-12-12:** CM-046/047/048 owner pilot candidate: versioned signed-bundle build, Node/pipx and Pacman local runner, deployment contract. Previous 90bd89e Linux/Windows/container passed; Windows web test timeout and npm audit warning remain evidence. New CI pending; no owner signature, release, deployment or target acceptance. Base main `232bd7c6`.
+
 **Dokumentationsabgleich:** 2026-11-22 · aktueller `main` [`ccdd03b`](https://github.com/muk4li/configureMe/commit/ccdd03b5f816b46051db78c355943b008f41311f) (keine neue Code-/Live-Prüfung). Die nachstehenden Ausführungsergebnisse bleiben historische Prüfungen vom 15.11.; `huu-server-01` wurde laut [Centrality CURRENT-STATE](https://github.com/muk4li/centrality/blob/main/CURRENT-STATE.md) am 20.11. abgeschaltet und ist **kein** aktueller Betriebsdienst. UI-Feedback nach ADR-011 nur als `CM-FB1` vorgemerkt; der öffentliche feetbackhurts-Ingest ist nicht freigegeben.
 
 **Historischer Stand:** 2026-11-15 · **Basis-Commit:** `fb258aa` auf `main`
@@ -12,6 +14,12 @@
 Technischer Leitfaden: [REPO.md](REPO.md). Prüfprotokolle: [docs/audits/](docs/audits/).
 
 ## Protokoll (neueste zuerst)
+
+- 2026-12-12: Owner-pilot bundle and independent signature path, deployment Compose contract and runner report; actual trust/target gates open.
+
+- 2026-12-12: CM-047 local Pacman candidate and CM-048 Docker smoke gate; no production deployment or real target installation. Fresh CI pending.
+
+- 2026-12-11: Manjaro preview and product backlog extended; no change to Ubuntu/Windows execution or release gates. Local and CI results pending.
 
 - 2026-12-04: Lean-Governance: selektiver Kontext, Statuskopf statt Historienpflicht; 25 im Index und Detail ausdrücklich als Done gekennzeichnete Aufgaben auf Status und unveränderliche Nachweislinks gekürzt, IDs und offene Aufgaben unverändert. Kein Code-/Installer-/API-/Host-Eingriff; keine neue Abnahme.
 

@@ -1,0 +1,71 @@
+name: Manjaro pilot bundle validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch immutable public nvm source
+        run: |
+          git init "$RUNNER_TEMP/nvm"
+          git -C "$RUNNER_TEMP/nvm" fetch --depth=1 https://github.com/nvm-sh/nvm.git 4e8758a801eea9479b32a904f31093e410ddaba4
+      - name: Reproduce and authenticate a synthetic test archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pilot"
+          python3 scripts/build-manjaro-pilot.py --source-commit "$(git rev-parse HEAD)" --nvm-checkout "$RUNNER_TEMP/nvm" --output "$out"
+          python3 scripts/build-manjaro-pilot.py --source-commit "$(git rev-parse HEAD)" --nvm-checkout "$RUNNER_TEMP/nvm" --output "$out/repro"
+          name=configureme-manjaro-pilot-v1.tar.gz
+          cmp "$out/$name" "$out/repro/$name"
+          ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/test-pilot-key"
+          ssh-keygen -q -t ed25519 -N '' -f "$RUNNER_TEMP/wrong-pilot-key"
+          printf 'configureme-owner %s\n' "$(cat "$RUNNER_TEMP/test-pilot-key.pub")" > "$out/allowed"
+          printf 'configureme-owner %s\n' "$(cat "$RUNNER_TEMP/wrong-pilot-key.pub")" > "$out/wrong"
+          ssh-keygen -Y sign -f "$RUNNER_TEMP/test-pilot-key" -n configureme-manjaro-pilot "$out/$name"
+          ssh-keygen -Y verify -f "$out/allowed" -I configureme-owner -n configureme-manjaro-pilot -s "$out/$name.sig" < "$out/$name"
+          if ssh-keygen -Y verify -f "$out/wrong" -I configureme-owner -n configureme-manjaro-pilot -s "$out/$name.sig" < "$out/$name"; then exit 1; fi
+          cp "$out/$name" "$out/tampered"
+          printf x >> "$out/tampered"
+          if ssh-keygen -Y verify -f "$out/allowed" -I configureme-owner -n configureme-manjaro-pilot -s "$out/$name.sig" < "$out/tampered"; then exit 1; fi
+          mkdir "$out/extracted"
+          tar -xzf "$out/$name" -C "$out/extracted"
+          cd "$out/extracted/configureme-manjaro"
+          python3 -B verify_manifest.py
+          python3 -B -c 'from check import read_preview; assert "node-26" in read_preview("plan.json")'
+          printf x >> plan.json
+          if python3 -B verify_manifest.py; then exit 1; fi
+      - name: Serve synthetic signed fixture in isolated container
+        shell: bash
+        run: |
+          mkdir -p manjaro-downloads
+          cp "$RUNNER_TEMP/pilot/"configureme-manjaro-pilot-v1.tar.gz{,.sig} manjaro-downloads/
+          cp .env.example .env
+          sed -i 's|^APP_URL=.*|APP_URL=http://127.0.0.1:3101|; s|^HOST_PORT=.*|HOST_PORT=3101|' .env
+          printf '\nCONFIGUREME_MANJARO_PILOT_PUBLISHED=1\n' >> .env
+          docker compose up --build -d --wait --wait-timeout 120
+          url=http://127.0.0.1:3101
+          curl -fsS "$url/manjaro" | grep -q 'Download signed pilot bundle'
+          curl -fsS "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz" -o "$RUNNER_TEMP/download.tar.gz"
+          curl -fsS "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz.sig" -o "$RUNNER_TEMP/download.tar.gz.sig"
+          ssh-keygen -Y verify -f "$RUNNER_TEMP/pilot/allowed" -I configureme-owner -n configureme-manjaro-pilot -s "$RUNNER_TEMP/download.tar.gz.sig" < "$RUNNER_TEMP/download.tar.gz"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/downloads/manjaro/not-an-artifact")" = 404
+          sed -i 's/^CONFIGUREME_MANJARO_PILOT_PUBLISHED=1$/CONFIGUREME_MANJARO_PILOT_PUBLISHED=0/' .env
+          docker compose up -d --force-recreate --wait --wait-timeout 120
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/downloads/manjaro/configureme-manjaro-pilot-v1.tar.gz.sig")" = 404
+      - name: Cleanup test-only key and container
+        if: always()
+        run: |
+          docker compose down --volumes
+          rm -f "$RUNNER_TEMP"/{test,wrong}-pilot-key{,.pub}
